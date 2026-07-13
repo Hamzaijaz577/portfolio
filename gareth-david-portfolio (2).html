@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Gareth David — Creative Director &amp; Design Educator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;800;900&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#141414;
+    --panel:#1B1B1B;
+    --panel-2:#202020;
+    --blue:#6D70E8;
+    --blue-dim:#4B4EAE;
+    --cream:#F4EFE4;
+    --muted:#98968C;
+    --line: rgba(244,239,228,0.14);
+    --line-strong: rgba(244,239,228,0.26);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth; overflow-x:hidden;}
+  body{
+    background:var(--bg);
+    color:var(--cream);
+    font-family:'Inter', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+    width:100%;
+  }
+  ::selection{ background:var(--blue); color:var(--bg); }
+  .wrap{ max-width:1180px; margin:0 auto; padding:0 32px; }
+  @media (max-width:600px){ .wrap{ padding:0 20px; } }
+
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--muted); display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{ content:''; width:22px; height:1px; background:var(--blue); display:inline-block; }
+
+  h1,h2,h3{ font-family:'Poppins', sans-serif; font-weight:900; text-transform:uppercase; letter-spacing:0; line-height:0.98; }
+
+  /* ---------- NAV ---------- */
+  header.nav{ position:sticky; top:0; z-index:50; background:rgba(20,20,20,0.92); backdrop-filter:blur(6px); border-bottom:1px solid var(--line); }
+  .nav-inner{ display:flex; align-items:center; justify-content:space-between; gap:12px; padding:16px 32px; max-width:1180px; margin:0 auto; }
+  .brand-mark{ display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--cream); min-width:0; }
+  .brand-mark svg{ width:30px; height:30px; flex:none; }
+  .brand-mark span{ font-family:'Poppins', sans-serif; font-weight:800; font-size:15px; letter-spacing:0.01em; text-transform:uppercase; white-space:nowrap; }
+  .nav-right{ display:flex; align-items:center; gap:24px; }
+  nav.links{ display:flex; gap:26px; align-items:center; }
+  nav.links a{ color:var(--cream); text-decoration:none; font-size:13px; font-weight:500; font-family:'IBM Plex Mono', monospace; text-transform:uppercase; letter-spacing:0.06em; position:relative; padding-bottom:4px; white-space:nowrap; }
+  nav.links a::after{ content:''; position:absolute; left:0; bottom:0; width:0; height:2px; background:var(--blue); transition:width .25s ease; }
+  nav.links a:hover::after{ width:100%; }
+  .btn{ font-family:'IBM Plex Mono', monospace; font-size:12px; text-transform:uppercase; letter-spacing:0.08em; border:1px solid var(--line-strong); background:transparent; color:var(--cream); padding:10px 18px; text-decoration:none; display:inline-flex; align-items:center; gap:8px; white-space:nowrap; transition:background .2s ease, color .2s ease, border-color .2s ease; }
+  .btn:hover{ background:var(--cream); color:var(--bg); border-color:var(--cream); }
+  .btn.solid{ background:var(--blue); color:var(--bg); border-color:var(--blue); }
+  .btn.solid:hover{ background:var(--cream); color:var(--bg); border-color:var(--cream); }
+  .nav-cta-desktop{ display:inline-flex; }
+  .hamburger{ display:none; flex:none; width:38px; height:38px; border:1px solid var(--line-strong); background:transparent; align-items:center; justify-content:center; cursor:pointer; padding:0; }
+  .hamburger span, .hamburger span::before, .hamburger span::after{
+    content:''; display:block; width:18px; height:2px; background:var(--cream); position:relative; transition:transform .2s ease, opacity .2s ease;
+  }
+  .hamburger span::before{ position:absolute; top:-6px; }
+  .hamburger span::after{ position:absolute; top:6px; }
+  .hamburger.open span{ background:transparent; }
+  .hamburger.open span::before{ transform:translateY(6px) rotate(45deg); }
+  .hamburger.open span::after{ transform:translateY(-6px) rotate(-45deg); }
+  .mobile-menu{
+    display:none; flex-direction:column; gap:2px; max-height:0; overflow:hidden;
+    border-top:1px solid var(--line); background:rgba(20,20,20,0.98);
+    transition:max-height .3s ease;
+  }
+  .mobile-menu.open{ max-height:400px; }
+  .mobile-menu a{
+    color:var(--cream); text-decoration:none; font-family:'IBM Plex Mono', monospace; font-size:13px;
+    text-transform:uppercase; letter-spacing:0.06em; padding:16px 20px; border-bottom:1px solid var(--line);
+  }
+  .mobile-menu .btn{ margin:16px 20px; justify-content:center; }
+  @media (max-width:820px){
+    nav.links{ display:none; }
+    .nav-cta-desktop{ display:none; }
+    .hamburger{ display:flex; }
+    .mobile-menu{ display:flex; }
+  }
+  @media (max-width:480px){
+    .nav-inner{ padding:14px 20px; }
+    .brand-mark span{ font-size:13px; }
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{ padding:90px 0 70px; position:relative; overflow:hidden; }
+  .hero-grid{ display:grid; grid-template-columns:1fr 1fr; gap:50px; align-items:center; }
+  .hero h1{ font-size:clamp(50px, 7.4vw, 92px); }
+  .hero h1 .accent{ color:var(--blue); }
+  .hero p.sub{ max-width:440px; margin-top:24px; font-size:17px; line-height:1.6; color:#c9c6ba; }
+  .hero-cta{ margin-top:34px; display:flex; gap:16px; flex-wrap:wrap; }
+
+  /* icon collage */
+  .collage{ display:grid; grid-template-columns:repeat(3, 1fr); grid-template-rows:repeat(2, 1fr); gap:2px; aspect-ratio:1/1; max-width:440px; border:1px solid var(--line-strong); }
+  .tile{ background:var(--panel); display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden; }
+  .tile.fill-blue{ background:var(--blue); }
+  .tile svg{ width:62%; height:62%; }
+  @media (max-width:900px){ .hero-grid{ grid-template-columns:1fr; } .collage{ margin:10px auto 0; max-width:320px; } }
+
+  .marquee{ border-top:1px solid var(--line); border-bottom:1px solid var(--line); background:var(--panel); overflow:hidden; white-space:nowrap; padding:14px 0; }
+  .marquee-track{ display:inline-block; padding-left:100%; animation:scroll 26s linear infinite; font-family:'IBM Plex Mono', monospace; font-size:13px; letter-spacing:0.08em; text-transform:uppercase; }
+  .marquee-track span{ margin:0 28px; color:var(--blue); }
+  @keyframes scroll{ from{ transform:translateX(0);} to{ transform:translateX(-100%);} }
+
+  section{ padding:100px 0; }
+  .section-head{ margin-bottom:52px; max-width:640px; }
+  .section-head h2{ font-size:clamp(32px,4vw,48px); margin-top:14px; }
+  @media (max-width:600px){ section{ padding:64px 0; } .hero{ padding:56px 0 40px; } }
+
+  /* ---------- WORK GRID ---------- */
+  .work-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:1px; background:var(--line-strong); border:1px solid var(--line-strong); }
+  .work-card{ background:var(--bg); padding:36px 28px 24px; position:relative; overflow:hidden; min-height:290px; display:flex; flex-direction:column; justify-content:space-between; }
+  .work-card .mark-stage{ height:120px; display:flex; align-items:center; justify-content:center; position:relative; }
+  .work-card .mark-stage svg{ width:100px; height:100px; position:relative; z-index:2; }
+  .grid-overlay{ position:absolute; inset:0; opacity:0; transition:opacity .3s ease; }
+  .work-card:hover .grid-overlay{ opacity:1; }
+  .work-card:hover .solid-shape{ stroke:var(--blue) !important; }
+  .work-card:hover path.solid-shape[fill]{ fill:var(--blue) !important; }
+  .work-meta{ margin-top:18px; }
+  .work-meta .num{ font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--muted); letter-spacing:0.08em; }
+  .work-meta h3{ font-family:'Poppins', sans-serif; font-weight:700; font-size:20px; margin-top:8px; text-transform:none; }
+  .work-meta p{ font-size:13px; color:var(--muted); margin-top:6px; line-height:1.5; }
+  .spec-tag{ position:absolute; top:16px; right:16px; font-family:'IBM Plex Mono', monospace; font-size:10px; color:var(--muted); opacity:0; transition:opacity .3s ease; text-align:right; }
+  .work-card:hover .spec-tag{ opacity:1; }
+  @media (max-width:900px){ .work-grid{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:600px){ .work-grid{ grid-template-columns:1fr; } }
+
+  /* ---------- COURSE / EBOOK ---------- */
+  .course{ background:var(--panel); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .course-grid{ display:grid; grid-template-columns:0.9fr 1.1fr; gap:50px; align-items:center; }
+  .course h2{ font-size:clamp(38px,5.4vw,64px); }
+  .course h2 .accent{ color:var(--blue); }
+  .feature-list{ margin-top:30px; display:flex; flex-direction:column; gap:14px; }
+  .feature-item{ display:flex; align-items:center; gap:12px; font-size:16px; }
+  .feature-item b{ color:var(--blue); font-weight:700; }
+  .feature-item svg{ width:18px; height:18px; flex:none; }
+  .course-cta{ margin-top:36px; display:flex; gap:16px; flex-wrap:wrap; align-items:center; }
+  .course-tag{ font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--muted); letter-spacing:0.05em; }
+  @media (max-width:900px){ .course-grid{ grid-template-columns:1fr; } }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{ display:grid; grid-template-columns:0.75fr 1.25fr; gap:64px; align-items:center; }
+  .about-photo{ aspect-ratio:1/1; max-width:300px; border-radius:50%; border:3px solid var(--blue); display:flex; align-items:center; justify-content:center; background:var(--panel); position:relative; }
+  .about-photo .initials{ font-family:'Poppins', sans-serif; font-weight:900; font-size:88px; color:var(--blue); }
+  .about-copy p{ font-size:18px; line-height:1.7; margin-bottom:20px; max-width:560px; color:#DAD7CB; }
+  .badge-row{ display:flex; flex-wrap:wrap; gap:12px; margin-top:32px; }
+  .badge{ border:1px solid var(--line-strong); padding:10px 16px; font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:0.03em; display:flex; align-items:center; gap:8px; color:var(--cream); }
+  .badge::before{ content:'—'; color:var(--blue); font-weight:700; }
+  @media (max-width:860px){ .about-grid{ grid-template-columns:1fr; } .about-photo{ margin:0 auto; } }
+
+  /* ---------- TEACH ---------- */
+  .teach-grid{ display:grid; grid-template-columns:1.1fr 0.9fr; gap:60px; align-items:center; }
+  .chip-row{ display:flex; flex-wrap:wrap; gap:10px; margin-top:28px; }
+  .chip{ border:1px solid var(--line-strong); padding:9px 16px; font-size:13px; font-family:'IBM Plex Mono', monospace; letter-spacing:0.03em; }
+  .video-card{ border:1px solid var(--line-strong); padding:24px; background:var(--panel); }
+  .video-card .frame{ aspect-ratio:16/9; border:1px solid var(--line-strong); position:relative; display:flex; align-items:center; justify-content:center; margin-bottom:18px; background:var(--bg); }
+  .video-card .frame::before, .video-card .frame::after{ content:''; position:absolute; width:14px; height:14px; border:1px solid var(--blue); }
+  .video-card .frame::before{ top:-1px; left:-1px; border-right:none; border-bottom:none; }
+  .video-card .frame::after{ bottom:-1px; right:-1px; border-left:none; border-top:none; }
+  .play-btn{ width:56px; height:56px; border-radius:50%; border:1px solid var(--cream); display:flex; align-items:center; justify-content:center; }
+  .play-btn svg{ width:16px; height:16px; fill:var(--cream); margin-left:3px; }
+  .video-card p.channel-line{ font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--muted); }
+
+  /* ---------- COMMUNITY ---------- */
+  .community{ background:var(--panel); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .community-card{ padding:20px 0; display:grid; grid-template-columns:1fr auto; gap:40px; align-items:center; }
+  .community-card h2{ font-size:clamp(30px,4vw,44px); }
+  .community-card p{ margin-top:16px; max-width:480px; font-size:16px; line-height:1.6; color:#c9c6ba; }
+  @media (max-width:760px){ .community-card{ grid-template-columns:1fr; } }
+
+  /* ---------- FOOTER ---------- */
+  footer{ border-top:1px solid var(--line); padding:56px 0 40px; }
+  .footer-grid{ display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:30px; }
+  .footer-links{ display:flex; gap:24px; flex-wrap:wrap; }
+  .footer-links a{ color:var(--cream); text-decoration:none; font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:0.06em; text-transform:uppercase; }
+  .footer-links a:hover{ color:var(--blue); }
+  .copyright{ font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--muted); margin-top:30px; }
+
+  @media (prefers-reduced-motion: reduce){ .marquee-track{ animation:none !important; } }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand-mark" href="#top">
+      <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="none" stroke="#F4EFE4" stroke-width="1.4"/><circle cx="20" cy="20" r="11" fill="none" stroke="#6D70E8" stroke-width="1.4"/><circle cx="20" cy="20" r="4" fill="#6D70E8"/></svg>
+      <span>Gareth David</span>
+    </a>
+    <nav class="links">
+      <a href="#work">Work</a>
+      <a href="#course">Course</a>
+      <a href="#about">About</a>
+      <a href="#teach">Tutorials</a>
+      <a href="#community">Community</a>
+    </nav>
+    <div class="nav-right">
+      <a class="btn solid nav-cta-desktop" href="https://www.youtube.com/@GarethDavidStudio" target="_blank" rel="noopener">Watch on YouTube</a>
+      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span></button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#work">Work</a>
+    <a href="#course">Course</a>
+    <a href="#about">About</a>
+    <a href="#teach">Tutorials</a>
+    <a href="#community">Community</a>
+    <a class="btn solid" href="https://www.youtube.com/@GarethDavidStudio" target="_blank" rel="noopener">Watch on YouTube</a>
+  </div>
+</header>
+<script>
+  var hb = document.getElementById('hamburger');
+  var mm = document.getElementById('mobileMenu');
+  hb.addEventListener('click', function(){
+    var isOpen = mm.classList.toggle('open');
+    hb.classList.toggle('open', isOpen);
+    hb.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  });
+  mm.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      mm.classList.remove('open');
+      hb.classList.remove('open');
+      hb.setAttribute('aria-expanded','false');
+    });
+  });
+</script>
+
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Creative director — 15+ years in branding</p>
+      <h1>GARETH<br><span class="accent">DAVID</span></h1>
+      <p class="sub">I build brand identities for clients by day, then teach the craft on YouTube and Instagram — typography, logo design, branding and the software behind them.</p>
+      <div class="hero-cta">
+        <a class="btn solid" href="#course">Get the design ebook</a>
+        <a class="btn" href="https://discord.gg/gv9uka6KpJ" target="_blank" rel="noopener">Join GDS Design School</a>
+      </div>
+    </div>
+    <div class="collage">
+      <div class="tile">
+        <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="#F4EFE4" stroke-width="2"/><circle cx="50" cy="50" r="27" fill="none" stroke="#F4EFE4" stroke-width="2"/><circle cx="50" cy="50" r="10" fill="#6D70E8"/></svg>
+      </div>
+      <div class="tile">
+        <svg viewBox="0 0 100 100">
+          <circle cx="20" cy="20" r="4" fill="#F4EFE4"/><circle cx="50" cy="20" r="4" fill="#F4EFE4"/><circle cx="80" cy="20" r="4" fill="#F4EFE4"/>
+          <circle cx="20" cy="50" r="4" fill="#F4EFE4"/><circle cx="50" cy="50" r="4" fill="#F4EFE4"/><circle cx="80" cy="50" r="4" fill="#F4EFE4"/>
+          <circle cx="20" cy="80" r="4" fill="#F4EFE4"/><circle cx="50" cy="80" r="4" fill="#F4EFE4"/><circle cx="80" cy="80" r="4" fill="#F4EFE4"/>
+        </svg>
+      </div>
+      <div class="tile fill-blue">
+        <svg viewBox="0 0 100 100"><path d="M20 80 L80 20 M80 20 L50 20 M80 20 L80 50" fill="none" stroke="#141414" stroke-width="6" stroke-linecap="square" stroke-linejoin="miter"/></svg>
+      </div>
+      <div class="tile fill-blue">
+        <svg viewBox="0 0 100 100">
+          <g stroke="#141414" stroke-width="6">
+            <line x1="50" y1="10" x2="50" y2="90"/><line x1="10" y1="50" x2="90" y2="50"/>
+            <line x1="20" y1="20" x2="80" y2="80"/><line x1="80" y1="20" x2="20" y2="80"/>
+          </g>
+          <circle cx="50" cy="50" r="8" fill="#141414"/>
+        </svg>
+      </div>
+      <div class="tile">
+        <svg viewBox="0 0 100 100"><path d="M10 70 L30 30 L50 60 L70 20 L90 50" fill="none" stroke="#F4EFE4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="tile">
+        <svg viewBox="0 0 100 100"><rect x="15" y="15" width="30" height="30" fill="none" stroke="#F4EFE4" stroke-width="3"/><rect x="55" y="55" width="30" height="30" fill="#6D70E8"/></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee">
+  <div class="marquee-track">
+    <span>Typography</span><span>·</span><span>Logo Design</span><span>·</span><span>Branding</span><span>·</span><span>Illustrator</span><span>·</span><span>Photoshop</span><span>·</span><span>After Effects</span><span>·</span><span>Poster Design</span><span>·</span>
+    <span>Typography</span><span>·</span><span>Logo Design</span><span>·</span><span>Branding</span><span>·</span><span>Illustrator</span><span>·</span><span>Photoshop</span><span>·</span><span>After Effects</span><span>·</span><span>Poster Design</span><span>·</span>
+  </div>
+</div>
+
+<section id="work">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Selected work — construction files</p>
+      <h2>Marks built<br>on a grid.</h2>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="work-grid">
+
+      <div class="work-card">
+        <div class="spec-tag">GRID 12PT<br>ANGLE 45°</div>
+        <div class="mark-stage">
+          <svg viewBox="0 0 120 120">
+            <g class="grid-overlay"><circle cx="60" cy="60" r="50" fill="none" stroke="#98968C" stroke-width="0.6" stroke-dasharray="2 3"/></g>
+            <path class="solid-shape" d="M40 20 L40 100 M40 60 L80 20 M40 60 L80 100" fill="none" stroke="#F4EFE4" stroke-width="8" stroke-linecap="square"/>
+          </svg>
+        </div>
+        <div class="work-meta">
+          <p class="num">01 / Beverage</p>
+          <h3>Kindred Coffee Co.</h3>
+          <p>A monogram K built from two 45° construction diagonals, cut for embossing on kraft packaging.</p>
+        </div>
+      </div>
+
+      <div class="work-card">
+        <div class="spec-tag">GRID 8PT<br>STROKE 6</div>
+        <div class="mark-stage">
+          <svg viewBox="0 0 120 120">
+            <g class="grid-overlay"><rect x="20" y="20" width="80" height="80" fill="none" stroke="#98968C" stroke-width="0.6" stroke-dasharray="2 3"/></g>
+            <path class="solid-shape" d="M30 90 L30 30 L90 90" fill="none" stroke="#F4EFE4" stroke-width="8" stroke-linecap="square" stroke-linejoin="miter"/>
+            <line x1="45" y1="60" x2="75" y2="60" stroke="#F4EFE4" stroke-width="8"/>
+          </svg>
+        </div>
+        <div class="work-meta">
+          <p class="num">02 / Apparel</p>
+          <h3>North &amp; Nine</h3>
+          <p>An N monogram with a fixed crossbar, designed to hold up at 10mm on woven labels.</p>
+        </div>
+      </div>
+
+      <div class="work-card">
+        <div class="spec-tag">GRID 10PT<br>ANGLE 60°</div>
+        <div class="mark-stage">
+          <svg viewBox="0 0 120 120">
+            <g class="grid-overlay"><circle cx="60" cy="60" r="46" fill="none" stroke="#98968C" stroke-width="0.6" stroke-dasharray="2 3"/></g>
+            <path class="solid-shape" d="M45 30 L45 90 L90 60 Z" fill="#F4EFE4"/>
+          </svg>
+        </div>
+        <div class="work-meta">
+          <p class="num">03 / Motion</p>
+          <h3>Vela Studios</h3>
+          <p>A play-mark V for a production house, angled at 60° to echo their widescreen reel.</p>
+        </div>
+      </div>
+
+      <div class="work-card">
+        <div class="spec-tag">GRID 12PT<br>RADIUS 40</div>
+        <div class="mark-stage">
+          <svg viewBox="0 0 120 120">
+            <g class="grid-overlay"><line x1="10" y1="60" x2="110" y2="60" stroke="#98968C" stroke-width="0.6" stroke-dasharray="2 3"/><line x1="60" y1="10" x2="60" y2="110" stroke="#98968C" stroke-width="0.6" stroke-dasharray="2 3"/></g>
+            <circle class="solid-shape" cx="60" cy="60" r="40" fill="none" stroke="#F4EFE4" stroke-width="8"/>
+            <circle cx="60" cy="60" r="10" fill="#F4EFE4"/>
+          </svg>
+        </div>
+        <div class="work-meta">
+          <p class="num">04 / Technology</p>
+          <h3>Orbit</h3>
+          <p>A ring-and-node mark for a satellite data startup, tuned to sit cleanly at favicon size.</p>
+        </div>
+      </div>
+
+      <div class="work-card">
+        <div class="spec-tag">GRID 8PT<br>PITCH 30°</div>
+        <div class="mark-stage">
+          <svg viewBox="0 0 120 120">
+            <g class="grid-overlay"><rect x="18" y="18" width="84" height="84" fill="none" stroke="#98968C" stroke-width="0.6" stroke-dasharray="2 3"/></g>
+            <path class="solid-shape" d="M30 90 L30 30 L58 30 L58 55 L30 55 M58 55 L90 55 L90 90 L58 90 Z" fill="#F4EFE4"/>
+          </svg>
+        </div>
+        <div class="work-meta">
+          <p class="num">05 / Furniture</p>
+          <h3>Maplewood</h3>
+          <p>A joinery-inspired M mark, built as two interlocking rectangles like a mortise joint.</p>
+        </div>
+      </div>
+
+      <div class="work-card">
+        <div class="spec-tag">GRID 10PT<br>SLAB 14</div>
+        <div class="mark-stage">
+          <svg viewBox="0 0 120 120">
+            <g class="grid-overlay"><circle cx="60" cy="60" r="48" fill="none" stroke="#98968C" stroke-width="0.6" stroke-dasharray="2 3"/></g>
+            <path class="solid-shape" d="M35 90 L35 30 L85 30 M35 58 L70 58" fill="none" stroke="#F4EFE4" stroke-width="10" stroke-linecap="square"/>
+          </svg>
+        </div>
+        <div class="work-meta">
+          <p class="num">06 / Metalworks</p>
+          <h3>Ferro</h3>
+          <p>A bold slab-serif F cut for CNC signage, tested down to a 2cm badge.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="course" id="course">
+  <div class="wrap course-grid">
+    <div class="collage" style="max-width:100%;">
+      <div class="tile">
+        <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="#F4EFE4" stroke-width="2"/><circle cx="50" cy="50" r="27" fill="none" stroke="#F4EFE4" stroke-width="2"/><circle cx="50" cy="50" r="10" fill="#6D70E8"/></svg>
+      </div>
+      <div class="tile fill-blue">
+        <svg viewBox="0 0 100 100"><path d="M20 80 L80 20 M80 20 L50 20 M80 20 L80 50" fill="none" stroke="#141414" stroke-width="6" stroke-linecap="square" stroke-linejoin="miter"/></svg>
+      </div>
+      <div class="tile">
+        <svg viewBox="0 0 100 100">
+          <circle cx="20" cy="20" r="4" fill="#F4EFE4"/><circle cx="50" cy="20" r="4" fill="#F4EFE4"/><circle cx="80" cy="20" r="4" fill="#F4EFE4"/>
+          <circle cx="20" cy="50" r="4" fill="#F4EFE4"/><circle cx="50" cy="50" r="4" fill="#F4EFE4"/><circle cx="80" cy="50" r="4" fill="#F4EFE4"/>
+          <circle cx="20" cy="80" r="4" fill="#F4EFE4"/><circle cx="50" cy="80" r="4" fill="#F4EFE4"/><circle cx="80" cy="80" r="4" fill="#F4EFE4"/>
+        </svg>
+      </div>
+      <div class="tile fill-blue">
+        <svg viewBox="0 0 100 100">
+          <g stroke="#141414" stroke-width="6"><line x1="50" y1="10" x2="50" y2="90"/><line x1="10" y1="50" x2="90" y2="50"/><line x1="20" y1="20" x2="80" y2="80"/><line x1="80" y1="20" x2="20" y2="80"/></g>
+          <circle cx="50" cy="50" r="8" fill="#141414"/>
+        </svg>
+      </div>
+    </div>
+    <div>
+      <p class="eyebrow">New design ebook out now</p>
+      <h2>LEARN<br>GRAPHIC<br><span class="accent">DESIGN.</span></h2>
+      <p class="course-tag" style="margin-top:14px;">The ultimate design course for beginners</p>
+      <div class="feature-list">
+        <div class="feature-item"><svg viewBox="0 0 24 24" fill="none" stroke="#6D70E8" stroke-width="2"><path d="M5 12l4 4L19 6"/></svg><span><b>10+</b> episodes</span></div>
+        <div class="feature-item"><svg viewBox="0 0 24 24" fill="none" stroke="#6D70E8" stroke-width="2"><path d="M5 12l4 4L19 6"/></svg><span><b>Design</b> process</span></div>
+        <div class="feature-item"><svg viewBox="0 0 24 24" fill="none" stroke="#6D70E8" stroke-width="2"><path d="M5 12l4 4L19 6"/></svg><span><b>Hands-on</b> projects</span></div>
+        <div class="feature-item"><svg viewBox="0 0 24 24" fill="none" stroke="#6D70E8" stroke-width="2"><path d="M5 12l4 4L19 6"/></svg><span><b>Bonus</b> resources</span></div>
+      </div>
+      <div class="course-cta">
+        <a class="btn solid" href="https://www.instagram.com/garethdavidstudio/" target="_blank" rel="noopener">Get the ebook</a>
+        <a class="btn" href="https://www.youtube.com/@GarethDavidStudio" target="_blank" rel="noopener">Preview on YouTube</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="about-photo"><span class="initials">GD</span></div>
+    <div class="about-copy">
+      <p class="eyebrow">About</p>
+      <h2 style="font-size:clamp(30px,3.6vw,44px); margin:16px 0 26px;">Fifteen years in the industry.<br>A design school built for everyone.</h2>
+      <p>I'm a creative director and design educator who spends the day job building brand identities, and the evenings breaking those identities back down for YouTube and Instagram — typography, logo design, branding and the software behind them.</p>
+      <p>That teaching turned into GDS Design School, a community where aspiring designers share work, get feedback, and work fictional client briefs to build out their own portfolios.</p>
+      <div class="badge-row">
+        <div class="badge">15+ years in industry</div>
+        <div class="badge">16.2K on Instagram</div>
+        <div class="badge">Weekly design tutorials</div>
+        <div class="badge">GDS Design School community</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="teach">
+  <div class="wrap teach-grid">
+    <div>
+      <p class="eyebrow">On YouTube &amp; Instagram</p>
+      <h2 style="font-size:clamp(32px,4vw,50px); margin:16px 0 20px;">Learn the craft,<br>not just the shortcut.</h2>
+      <p style="max-width:480px; line-height:1.7; color:#c9c6ba;">In-depth tutorials on typography, logo design and branding — plus the software behind them. Every video unpacks a real construction grid so you can rebuild it yourself.</p>
+      <div class="chip-row">
+        <div class="chip">Typography</div>
+        <div class="chip">Logo design</div>
+        <div class="chip">Branding</div>
+        <div class="chip">Illustrator</div>
+        <div class="chip">Photoshop</div>
+        <div class="chip">After Effects</div>
+        <div class="chip">Poster design</div>
+      </div>
+    </div>
+    <div class="video-card">
+      <div class="frame"><div class="play-btn"><svg viewBox="0 0 24 24"><path d="M5 3 L21 12 L5 21 Z"/></svg></div></div>
+      <p class="channel-line">@GarethDavidStudio — design tutorials &amp; creative software courses</p>
+      <a class="btn solid" style="margin-top:18px; width:100%; justify-content:center;" href="https://www.youtube.com/@GarethDavidStudio" target="_blank" rel="noopener">Visit the channel</a>
+    </div>
+  </div>
+</section>
+
+<section class="community" id="community">
+  <div class="wrap">
+    <div class="community-card">
+      <div>
+        <p class="eyebrow">GDS Design School</p>
+        <h2>Share your work.<br>Get real feedback.</h2>
+        <p>A community for aspiring designers to post work, discuss design, and take on fictional client briefs built to stretch your portfolio. Everyone's welcome, whatever stage you're at.</p>
+      </div>
+      <a class="btn solid" href="https://discord.gg/gv9uka6KpJ" target="_blank" rel="noopener">Join on Discord</a>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <p class="eyebrow">Get in touch</p>
+        <h3 style="font-size:32px; margin-top:14px;">Let's build<br>something.</h3>
+      </div>
+      <div class="footer-links">
+        <a href="https://www.youtube.com/@GarethDavidStudio" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.instagram.com/garethdavidstudio/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://discord.gg/gv9uka6KpJ" target="_blank" rel="noopener">Discord</a>
+        <a href="#work">Work</a>
+      </div>
+    </div>
+    <p class="copyright">© 2026 Gareth David Studio. All construction lines are for reference only.</p>
+  </div>
+</footer>
+
+</body>
+</html>
